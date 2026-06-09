@@ -1,0 +1,148 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{longtable}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{titlesec}
+
+\definecolor{gspteal}{HTML}{17365D}
+\definecolor{gspgold}{HTML}{C89A2B}
+\definecolor{gsppaper}{HTML}{F7FAF9}
+\definecolor{gspink}{HTML}{142B2F}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=gspteal,
+  urlcolor=gspteal
+}
+
+\lstdefinestyle{webcode}{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{gspteal},
+  backgroundcolor=\color{gsppaper},
+  keywordstyle=\color{gspteal}\bfseries,
+  commentstyle=\color{gspgold},
+  stringstyle=\color{gspgold}
+}
+
+\titleformat{\section}{\Large\bfseries\color{gspteal}}{}{0em}{}
+\titleformat{\subsection}{\large\bfseries\color{gspink}}{}{0em}{}
+
+\title{\textbf{Global Student Pathways Website Code Specification}}
+\author{Website package for the Business One business model}
+\date{June 2026}
+
+\begin{document}
+\maketitle
+
+\section{Website Purpose}
+This LaTeX document describes the professional multi-page website created for Global Student Pathways, an end-to-end international education consultancy and student relocation service headquartered in Hamburg, Germany. The redesign uses a formal navy-and-gold identity inspired by the supplied screenshot and follows the structure of premium international education websites: immersive hero, services, destinations, inquiry flow, financial credibility, and partnership calls to action.
+
+\section{Brand and Design System}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Primary color:} deep institutional navy (\#17365D), used for headers, hero overlays, buttons, and trust signals.
+  \item \textbf{Accent color:} formal gold (\#C89A2B), used for borders, calls to action, highlights, and timeline markers.
+  \item \textbf{Tone:} premium, transparent, compliance-aware, and investor-ready.
+  \item \textbf{Typography:} modern system sans serif through CSS fallback stack.
+  \item \textbf{Layout:} responsive navigation, full-viewport homepage hero, metric cards, service grids, financial tables, and roadmap sections.
+\end{itemize}
+
+\section{Page Architecture}
+\begin{longtable}{p{0.25\linewidth}p{0.68\linewidth}}
+\textbf{Page} & \textbf{Purpose} \\
+\hline
+index.html & Premium homepage with full hero, metrics, inquiry module, service categories, journey steps, and audience cards. \\
+business-model.html & Business model canvas, customer segments, revenue streams, partners, pricing strategy, and value proposition. \\
+services.html & Three-phase service lifecycle: pre-admission, immigration and deployment, post-arrival settlement and careers. \\
+destinations.html & Destination strategy page for Germany, the Netherlands, Canada, the United Kingdom, Australia, and the United States. \\
+market.html & Industry overview, customer segmentation, competitive analysis, opportunities, threats, and SWOT summary. \\
+financials.html & Startup funding, revenue forecast, profit and loss projection, use of funds, and break-even analysis. \\
+roadmap.html & Growth phases, implementation milestones, and performance KPIs. \\
+contact.html & Static investor and partner inquiry form, ready for CRM or form-backend integration. \\
+\end{longtable}
+
+\section{Representative HTML Structure}
+\begin{lstlisting}[style=webcode, language=HTML]
+<header class="site-header">
+  <nav class="nav" aria-label="Primary navigation">
+    <a class="brand" href="index.html">
+      <img src="assets/global-student-pathways-logo.png"
+        alt="Global Student Pathways logo">
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false"
+      aria-label="Open navigation">=</button>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="destinations.html">Destinations</a>
+      <a href="business-model.html">Model</a>
+      <a href="market.html">Market</a>
+      <a href="financials.html">Financials</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a class="nav-cta" href="contact.html">Start</a>
+    </div>
+  </nav>
+</header>
+\end{lstlisting}
+
+\section{Homepage Hero Code}
+\begin{lstlisting}[style=webcode, language=HTML]
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Hamburg headquarters | Global admissions | Relocation support</p>
+    <h1>Your trusted pathway from Africa to world-class education.</h1>
+    <p>
+      Global Student Pathways helps ambitious students and families move from
+      uncertainty to enrollment, visa readiness, arrival support, and early
+      career integration abroad.
+    </p>
+    <div class="actions">
+      <a class="button primary" href="contact.html">Plan your pathway</a>
+      <a class="button secondary" href="services.html">Explore services</a>
+    </div>
+  </div>
+</section>
+\end{lstlisting}
+
+\section{Key CSS Pattern}
+\begin{lstlisting}[style=webcode, language=CSS]
+:root {
+  --ink: #142b2f;
+  --muted: #647174;
+  --line: #d8e1df;
+  --paper: #f7faf9;
+  --white: #ffffff;
+  --navy: #17365d;
+  --gold: #c89a2b;
+}
+
+.hero {
+  min-height: calc(100vh - 76px);
+  display: grid;
+  align-items: end;
+  background:
+    linear-gradient(90deg, rgba(13, 35, 64, 0.94),
+    rgba(23, 54, 93, 0.72), rgba(23, 54, 93, 0.18)),
+    url("hero-pathways.png") center / cover no-repeat;
+}
+\end{lstlisting}
+
+\section{Financial Content Used}
+\begin{longtable}{p{0.44\linewidth}rrr}
+\textbf{Revenue Stream} & \textbf{Year 1} & \textbf{Year 2} & \textbf{Year 3} \\
+\hline
+B2C Premium Retainer Packages & \$90,000 & \$185,000 & \$320,000 \\
+B2C Regional Tier 2 Expansion Packages & \$0 & \$75,000 & \$190,000 \\
+B2B Institutional Commissions & \$35,000 & \$95,000 & \$210,000 \\
+Ancillary Commission Splits & \$12,000 & \$32,000 & \$75,000 \\
+\textbf{Gross Consolidated Revenue} & \textbf{\$137,000} & \textbf{\$387,000} & \textbf{\$795,000} \\
+\end{longtable}
+
+\section{Deployment Notes}
+The website is a static package. To deploy it, place all HTML files and the \texttt{assets} folder on a static hosting platform or web server. The contact form currently uses \texttt{action="\#"} and should be connected to a CRM, HubSpot form endpoint, Formspree endpoint, Netlify Forms, or a custom backend before production use.
+
+\end{document}
